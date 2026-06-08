@@ -12,7 +12,12 @@ setup(
     long_description=long_description,
     long_description_content_type="text/markdown",
     url="https://github.com/csv610/ScreenShot",
-    py_modules=["screenshot"],
+    py_modules=["screenshot", "screenshot_cli"],
+    entry_points={
+        "console_scripts": [
+            "screenshot=screenshot_cli:main",
+        ]
+    },
     classifiers=[
         "Development Status :: 4 - Beta",
         "Intended Audience :: Developers",

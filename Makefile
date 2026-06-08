@@ -1,4 +1,4 @@
-.PHONY: help install install-dev clean run lint format test venv act check_venv
+.PHONY: help install install-dev clean run lint typecheck format test venv act check_venv
 
 help:
 	@echo "ScreenShot - Screenshot Utility"
@@ -9,10 +9,11 @@ help:
 	@echo "  make install       - Install dependencies"
 	@echo "  make install-dev   - Install dependencies with dev tools"
 	@echo "  make clean         - Remove cache and build artifacts"
-	@echo "  make run           - Run the screenshot utility"
-	@echo "  make lint          - Run linting checks"
+	@echo "  make run           - Run the screenshot CLI utility"
+	@echo "  make lint          - Run flake8 linting checks"
+	@echo "  make typecheck     - Run mypy type checking"
 	@echo "  make format        - Format code with black"
-	@echo "  make test          - Run tests (if available)"
+	@echo "  make test          - Run tests with pytest"
 
 venv:
 	python3 -m venv shotenv
@@ -32,7 +33,7 @@ install: check_venv
 
 install-dev: check_venv
 	pip install -r requirements.txt
-	pip install black flake8 pytest
+	pip install black flake8 mypy pytest
 
 clean:
 	find . -type d -name __pycache__ -exec rm -rf {} + 2>/dev/null || true
@@ -42,15 +43,18 @@ clean:
 	rm -rf build/ dist/
 
 run:
-	python screenshot.py
+	python screenshot_cli.py
 
 lint:
-	flake8 screenshot.py --max-line-length=120
+	flake8 screenshot.py screenshot_cli.py --max-line-length=120
+
+typecheck:
+	mypy screenshot.py screenshot_cli.py
 
 format:
-	black screenshot.py
+	black screenshot.py screenshot_cli.py
 
 test:
-	@echo "No tests configured yet"
+	python -m pytest tests/ -v
 
 .DEFAULT_GOAL := help
