@@ -13,7 +13,7 @@ A Python utility for capturing screenshots with flexible options for full-screen
 
 ## Requirements
 
-- Python 3.7+
+- Python 3.12+
 - Pillow (PIL) >= 10.0.0
 
 ## Installation
